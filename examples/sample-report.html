@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sourceproof report</title>
+  <style>
+    body { font-family: "Noto Sans", "Noto Naskh Arabic", sans-serif; margin: 2rem; color: #1c1917; background: #fafaf9; }
+    h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+    p.lead { color: #44403c; }
+    table { border-collapse: collapse; width: 100%; background: white; }
+    th, td { border-bottom: 1px solid #e7e5e4; text-align: start; padding: 0.6rem 0.7rem; vertical-align: top; }
+    th { font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: #57534e; }
+    .badge { font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+    tr.exact .badge { color: #166534; }
+    tr.normalized .badge { color: #1d4ed8; }
+    tr.altered .badge { color: #a16207; }
+    tr.not_found .badge { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <h1>Sourceproof report</h1>
+  <p class="lead">4 quotes checked:
+    2 exact, 0 same words,
+    1 altered, 1 not found.</p>
+  <table>
+    <thead><tr><th>Line</th><th>Verdict</th><th>Quote</th><th>Source</th><th>Closest passage</th></tr></thead>
+    <tbody>
+      <tr class='exact'><td>3</td><td><span class='badge'>EXACT</span></td><td dir='auto'>The reading room closes at 6 pm on Fridays.</td><td>examples/handbook.txt </td><td dir='auto'></td></tr>
+<tr class='altered'><td>5</td><td><span class='badge'>ALTERED</span></td><td dir='auto'>Members may borrow up to ten books for three weeks.</td><td>examples/handbook.txt </td><td dir='auto'>Members may borrow up to eight books for three weeks.</td></tr>
+<tr class='not_found'><td>7</td><td><span class='badge'>NOT FOUND</span></td><td dir='auto'>The library will stay open all night during exams.</td><td>— </td><td dir='auto'></td></tr>
+<tr class='exact'><td>9</td><td><span class='badge'>EXACT</span></td><td dir='auto'>يحق للعضو استعارة ثمانية كتب لمدة ثلاثة أسابيع.</td><td>examples/handbook.txt </td><td dir='auto'></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

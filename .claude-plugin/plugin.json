@@ -1,0 +1,10 @@
+{
+  "name": "sourceproof",
+  "version": "0.1.0",
+  "description": "Check that quotes in a draft actually appear in the source documents.",
+  "author": {
+    "name": "Mohamed Nasser"
+  },
+  "license": "MIT",
+  "keywords": ["quotes", "citations", "grounding", "pdf"]
+}

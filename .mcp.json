@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "sourceproof": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/mohamednaisa-dev/large-print-puzzle-book-generator.git",
+        "sourceproof",
+        "mcp"
+      ]
+    }
+  }
+}
