@@ -2,7 +2,7 @@
 
 The repository is new. The goal is for teachers, families, and people who make large-print books to find it, run one command, and print a page.
 
-Suggested repository name: `largeprint-puzzles`. The current name, `large-print-puzzle-book-generator`, also works. Rename on GitHub if you want the shorter name, then update the install URLs in the README.
+The repository is `mohamednaisa-dev/largeprint-puzzles`.
 
 ## Before posting
 
@@ -36,7 +36,7 @@ Draft:
 >
 > Spanish keeps accents. German keeps umlauts and ẞ. Arabic pages are right to left.
 >
-> pip install from the repo for now: https://github.com/mohamednaisa-dev/large-print-puzzle-book-generator
+> pip install from the repo for now: https://github.com/mohamednaisa-dev/largeprint-puzzles
 >
 > If a word will not fit, the command says so instead of dropping it silently.
 
@@ -59,7 +59,7 @@ Draft:
 > Free large-print puzzle books: word search, crossword, sudoku, mazes, solutions included.
 > Arabic RTL, Japanese, and Spanish/German accents stay intact.
 > CLI + Claude skill + MCP. MIT.
-> https://github.com/mohamednaisa-dev/large-print-puzzle-book-generator
+> https://github.com/mohamednaisa-dev/largeprint-puzzles
 
 Post one sample page image with the text. A grid is easier to trust than a description.
 

@@ -29,7 +29,7 @@ dev = ["pytest>=8"]
 largeprint-puzzles = "largeprint_puzzles.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/mohamednaisa-dev/large-print-puzzle-book-generator"
+Homepage = "https://github.com/mohamednaisa-dev/largeprint-puzzles"
 
 [tool.setuptools.packages.find]
 where = ["src"]
