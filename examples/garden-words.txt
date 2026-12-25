@@ -1,0 +1,8 @@
+ROSE|A flower that often has thorns
+SEED|What a plant grows from
+LEAF|A green blade on a stem
+ROOT|The part of a plant under the ground
+BLOOM|To open into a flower
+TULIP|A cup-shaped spring flower
+SPADE|A tool for digging
+PETAL|One piece of a flower head

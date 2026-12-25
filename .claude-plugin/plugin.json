@@ -1,0 +1,18 @@
+{
+  "name": "largeprint-puzzles",
+  "displayName": "Large-print puzzles",
+  "version": "0.1.0",
+  "description": "Make large-print puzzle books with solutions in English, Spanish, German, French, Japanese, and Arabic.",
+  "author": {
+    "name": "Mohamed Nasser"
+  },
+  "license": "MIT",
+  "keywords": ["puzzles", "large-print", "word-search", "arabic", "japanese"],
+  "skills": ["./skills/"],
+  "mcpServers": {
+    "largeprint-puzzles": {
+      "command": "largeprint-puzzles",
+      "args": ["mcp"]
+    }
+  }
+}

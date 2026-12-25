@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "largeprint-puzzles": {
+      "command": "largeprint-puzzles",
+      "args": ["mcp"]
+    }
+  }
+}
