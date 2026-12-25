@@ -1,27 +1,38 @@
 # Contributing
 
-Thanks for helping. This project makes large-print puzzle books.
+This repository contains two tools: Sourceproof, which checks quotes against source files, and the large-print puzzle book generator that is already on `main`.
 
 ## Setup
 
 ```bash
-python3 -m pip install -e ".[dev]"
-python3 -m pytest -q
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
 ```
 
-You need Python 3.10 or newer, plus fonts that cover the language you are testing. On Debian or Ubuntu:
+Puzzle PDF tests also need fonts. On Debian or Ubuntu:
 
 ```bash
 sudo apt-get install fonts-noto-core fonts-noto-cjk
 ```
 
-## What to change
+## Sourceproof
+
+- False positives: a real quote marked altered or missing because of PDF line breaks, columns, or punctuation.
+- New source formats, if they can be read locally without a network call.
+- Keep the checker local. It should not upload documents or call a model.
+
+## Puzzle books
 
 - Keep the generators deterministic for a given seed.
 - Keep Spanish accents and Ñ, German umlauts and ẞ, Arabic letters, and Japanese characters intact.
 - A sudoku must have exactly one solution. A maze must have a path from start to finish. Every placed word-search word must be readable in the grid.
-- Add or update a test when you change a generator or the PDF layout.
 
 ## Pull requests
 
-Describe the puzzle type and language you changed, and say how you checked the PDF. Do not commit generated books unless they are small samples under `examples/`.
+1. Add or update a test that fails before your change and passes after it.
+2. Run `pytest`.
+3. Describe the user-visible change in the pull request.
+
+Do not attach private documents. Do not commit generated books unless they are small samples under `examples/`.

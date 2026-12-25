@@ -1,13 +1,18 @@
 {
-  "name": "largeprint-puzzles",
+  "name": "sourceproof",
   "owner": {
     "name": "Mohamed Nasser"
   },
+  "metadata": {
+    "description": "Local quote checker, plus the large-print puzzle book skill already in this repository",
+    "version": "0.1.0"
+  },
   "plugins": [
     {
-      "name": "largeprint-puzzles",
+      "name": "sourceproof",
+      "description": "Check that quotes in a draft actually appear in the source documents.",
       "source": "./",
-      "description": "Large-print puzzle books with solutions, including Arabic and Japanese."
+      "skills": ["./skills/sourceproof"]
     }
   ]
 }

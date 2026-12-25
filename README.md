@@ -1,136 +1,152 @@
-# Large-print puzzle books
+# Sourceproof
 
-Make a printable puzzle book with solutions: word search, crossword, sudoku, and mazes. The letters stay large, and the word lists keep the letters people actually read.
+Check that every quote in a draft actually appears in the source files.
 
-Spanish keeps Ñ and accents. German keeps Ä, Ö, Ü, and ẞ. Arabic pages run right to left, with each grid letter in its own cell. Japanese word searches use the characters of each word.
+Assistants often put a fluent sentence in quotation marks even when the PDF, transcript, or handbook does not contain it. Sourceproof compares each quote with the files on your computer and labels it **exact**, **same words**, **altered**, or **not found**. Nothing is uploaded.
 
-This is a local command-line tool, a Claude skill, and a small MCP server. It does not upload books or talk to a store.
-
-## Why this exists
-
-Most free puzzle makers either strip accents, skip Arabic and Japanese, or print one worksheet at a time. Large-print books for older readers, classrooms, and language practice need the real letters, a solution section, and a page size that prints cleanly.
+Suggested repository name: `sourceproof`. The current GitHub name still describes an earlier idea.
 
 ## Install
 
 Python 3.10 or newer.
 
 ```bash
-pip install largeprint-puzzles
+pip install "sourceproof @ git+https://github.com/mohamednaisa-dev/largeprint-puzzles.git"
 ```
 
-Until the package is on PyPI:
+After the package is published:
 
 ```bash
-pip install "git+https://github.com/mohamednaisa-dev/large-print-puzzle-book-generator.git"
+pip install sourceproof
 ```
 
-You also need fonts:
-
-- Latin: Noto Sans, DejaVu Sans, or Arial
-- Arabic: Noto Naskh Arabic or Arial
-- Japanese: Noto Sans CJK, Droid Sans Fallback, or Yu Gothic
-
-On Debian or Ubuntu:
+Or run it without a permanent install:
 
 ```bash
-sudo apt-get install fonts-noto-core fonts-noto-cjk
+uvx --from git+https://github.com/mohamednaisa-dev/largeprint-puzzles.git sourceproof --help
 ```
 
-## Make a book
+## Check a draft
 
 ```bash
-largeprint-puzzles book \
-  --title "Garden Puzzles" \
-  --language en \
-  --theme garden \
-  --difficulty medium \
-  --count 2 \
-  --kinds wordsearch,sudoku,maze,crossword \
-  --paper letter \
-  -o garden-puzzles.pdf
+sourceproof check examples/draft.md --sources examples/handbook.txt
 ```
 
-Arabic book on A4:
+Sample output from that command:
+
+```text
+line 3: EXACT  “The reading room closes at 6 pm on Fridays.”  in examples/handbook.txt
+line 5: ALTERED  “Members may borrow up to ten books for three weeks.”  in examples/handbook.txt
+    closest: “Members may borrow up to eight books for three weeks.”
+    Closest passage differs (94% similar).
+line 7: NOT FOUND  “The library will stay open all night during exams.”
+    No source contains this passage.
+line 9: EXACT  “يحق للعضو استعارة ثمانية كتب لمدة ثلاثة أسابيع.”  in examples/handbook.txt
+4 quotes: 2 exact, 0 same words, 1 altered, 1 not found
+```
+
+The command exits `0` when every quote was found, and `1` when any quote was altered or missing.
+
+Write a report you can open in a browser:
 
 ```bash
-largeprint-puzzles book --title "حديقة" --language ar --paper a4 --count 1 -o arabic-garden.pdf
+sourceproof check examples/draft.md --sources examples/handbook.txt --format html --output report.html
 ```
 
-Custom words, one `word|clue` per line:
+A saved copy of that report is in [examples/sample-report.html](examples/sample-report.html).
+
+![Sample Sourceproof report showing exact, altered, and missing quotes](examples/sample-report.png)
+
+Check one passage:
 
 ```bash
-largeprint-puzzles book --language en --words examples/garden-words.txt --kinds wordsearch,crossword -o custom.pdf
+sourceproof quote "The reading room closes at 6 pm on Fridays." --sources examples/handbook.txt
 ```
 
-The command prints JSON with the page count and any words it could not place. Solutions are at the back. Print at 100% scale.
+## What it reads
 
-Languages: `en`, `es`, `de`, `fr`, `ja`, `ar`.
+| Source | How it is read |
+| --- | --- |
+| `.txt`, `.md`, `.csv`, `.html`, `.json` | As text |
+| `.docx` | Paragraph text from the Word file |
+| `.pdf` | Text extracted page by page |
+
+A folder is searched for those file types. Hidden folders and dependency directories are skipped.
+
+The checker ignores differences that do not change the words: line breaks, end-of-line hyphens, curly quotes, dashes, letter case, and Arabic diacritics. A changed word is reported as altered, with the closest passage from the source. Quotes shorter than four words are skipped, because they are usually titles or scare quotes.
+
+Ellipses split a quote into parts. Each part must appear, in order, in the same source.
 
 ## Claude Code
 
-Install the package first, then add the plugin from this repository:
+Copy the skill:
 
 ```bash
-claude plugin marketplace add mohamednaisa-dev/large-print-puzzle-book-generator
-claude plugin install largeprint-puzzles@largeprint-puzzles
+mkdir -p ~/.claude/skills
+cp -R skills/sourceproof ~/.claude/skills/sourceproof
 ```
 
-Or copy the skill:
+Or add this repository as a plugin marketplace, then install the plugin:
 
-```bash
-mkdir -p ~/.claude/skills/largeprint-puzzles
-cp skills/largeprint-puzzles/SKILL.md ~/.claude/skills/largeprint-puzzles/SKILL.md
+```text
+/plugin marketplace add mohamednaisa-dev/largeprint-puzzles
+/plugin install sourceproof@sourceproof
 ```
 
-Then ask: "Make a large-print Arabic word search book about the garden, with solutions."
+The skill tells the assistant to run the checker before it presents a sentence as a verbatim quote.
 
 ## Claude Desktop and other MCP clients
+
+Add a local server. It reads files you name and makes no network requests.
 
 ```json
 {
   "mcpServers": {
-    "largeprint-puzzles": {
-      "command": "largeprint-puzzles",
-      "args": ["mcp"]
+    "sourceproof": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/mohamednaisa-dev/largeprint-puzzles.git",
+        "sourceproof",
+        "mcp"
+      ]
     }
   }
 }
 ```
 
+On macOS the Claude Desktop config is `~/Library/Application Support/Claude/claude_desktop_config.json`. On Windows it is `%APPDATA%\Claude\claude_desktop_config.json`.
+
 Tools:
 
-- `make_puzzle_book` writes a PDF and returns the page count.
-- `list_puzzle_options` lists languages, themes, and puzzle types.
-
-## Sample
-
-A short English book is in [`examples/garden-sample.pdf`](examples/garden-sample.pdf). It contains a word search, a sudoku, a maze, a crossword, and the solutions.
-
-## What it checks
-
-- Every placed word-search word can be read back from the grid.
-- Every sudoku has exactly one solution.
-- Every maze has a path from the entrance to the exit.
-- Crossword letters agree wherever two words cross.
+- `check_draft` — check every quotation in a draft
+- `check_quote` — check one passage
 
 ## Limits
 
-- A crossword may leave out a word that does not interlock. The JSON result lists skipped words.
-- Arabic grids use separate letters, not joined handwriting.
-- Japanese crossword clues are the short built-in hints, not a full published-style puzzle.
-- This tool does not compute a cover or a spine.
+- It checks the sources you pass in. A real quote from a file you did not include is reported as not found.
+- Scanned PDFs with no text layer cannot be checked until they are OCR'd.
+- A translated quote will not match the original-language source.
+- It verifies that the words appear. It does not decide whether the quote supports the surrounding claim.
 
 ## Development
 
 ```bash
-python3 -m pip install -e ".[dev]"
-python3 -m pytest -q
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
 ```
+
+## GitHub topics
+
+`quote-verification`, `citations`, `grounding`, `hallucination`, `pdf`, `docx`, `mcp`, `mcp-server`, `agent-skills`, `claude-code`, `claude-skill`
+
+
+## Also in this repository
+
+`main` already contains a separate large-print puzzle book generator (`largeprint-puzzles`). Installing this package also installs that command. Its usage is unchanged: `largeprint-puzzles book --help`.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-## Suggested GitHub topics
-
-`puzzle-book`, `large-print`, `word-search`, `sudoku`, `crossword`, `maze`, `arabic`, `japanese`, `pdf`, `mcp`, `claude-skill`, `printable`

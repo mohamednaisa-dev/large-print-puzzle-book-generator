@@ -1,0 +1,8 @@
+line 3: EXACT  “The reading room closes at 6 pm on Fridays.”  in examples/handbook.txt
+line 5: ALTERED  “Members may borrow up to ten books for three weeks.”  in examples/handbook.txt
+    closest: “Members may borrow up to eight books for three weeks.”
+    Closest passage differs (94% similar).
+line 7: NOT FOUND  “The library will stay open all night during exams.”
+    No source contains this passage.
+line 9: EXACT  “يحق للعضو استعارة ثمانية كتب لمدة ثلاثة أسابيع.”  in examples/handbook.txt
+4 quotes: 2 exact, 0 same words, 1 altered, 1 not found

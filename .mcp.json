@@ -1,5 +1,14 @@
 {
   "mcpServers": {
+    "sourceproof": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/mohamednaisa-dev/largeprint-puzzles.git",
+        "sourceproof",
+        "mcp"
+      ]
+    },
     "largeprint-puzzles": {
       "command": "largeprint-puzzles",
       "args": ["mcp"]
