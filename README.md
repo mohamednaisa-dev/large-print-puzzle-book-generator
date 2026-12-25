@@ -21,7 +21,7 @@ pip install largeprint-puzzles
 Until the package is on PyPI:
 
 ```bash
-pip install "git+https://github.com/mohamednaisa-dev/large-print-puzzle-book-generator.git"
+pip install "git+https://github.com/mohamednaisa-dev/largeprint-puzzles.git"
 ```
 
 You also need fonts:
@@ -71,7 +71,7 @@ Languages: `en`, `es`, `de`, `fr`, `ja`, `ar`.
 Install the package first, then add the plugin from this repository:
 
 ```bash
-claude plugin marketplace add mohamednaisa-dev/large-print-puzzle-book-generator
+claude plugin marketplace add mohamednaisa-dev/largeprint-puzzles
 claude plugin install largeprint-puzzles@largeprint-puzzles
 ```
 
