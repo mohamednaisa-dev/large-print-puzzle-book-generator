@@ -100,6 +100,24 @@ def generate_crossword(
     seed: int = 1,
     size: int = 13,
 ) -> Crossword:
+    best: Crossword | None = None
+    for offset in range(12):
+        candidate = _generate_once(items, language, seed=seed + offset, size=size)
+        if best is None or len(candidate.entries) > len(best.entries):
+            best = candidate
+        if best is not None and len(best.entries) >= 8:
+            break
+    assert best is not None
+    return best
+
+
+def _generate_once(
+    items: list[tuple[str, str]],
+    language: Language,
+    *,
+    seed: int,
+    size: int,
+) -> Crossword:
     rng = random.Random(seed)
     rtl = language.rtl
     prepared: list[tuple[str, str, str]] = []
@@ -134,25 +152,43 @@ def generate_crossword(
     _write(grid, first, start_row, start_col, "across", rtl)
     placed.append((first, first_clue, first_display, start_row, start_col, "across"))
 
-    for answer, clue, display in prepared[1:]:
-        crossing: list[tuple[int, int, str]] = []
-        for r in range(size):
-            for c in range(size):
-                for direction in ("across", "down"):
-                    if not _can_place(grid, answer, r, c, direction, rtl):
-                        continue
-                    d_row, d_col = _delta(direction, rtl)
-                    if any(
-                        grid[r + i * d_row][c + i * d_col] == answer[i]
-                        for i in range(len(answer))
-                    ):
-                        crossing.append((r, c, direction))
-        if not crossing:
-            skipped.append(display)
-            continue
-        row, col, direction = rng.choice(crossing)
-        _write(grid, answer, row, col, direction, rtl)
-        placed.append((answer, clue, display, row, col, direction))
+    pending = prepared[1:]
+    # Place the words that cross the current grid first, and prefer the
+    # placement with the most shared letters. A single left-to-right pass
+    # leaves short Japanese and Arabic lists looking like a tiny crossword.
+    progress = True
+    while pending and progress:
+        progress = False
+        pending.sort(
+            key=lambda item: sum(ch in {cell for line in grid for cell in line if cell} for ch in item[0]),
+            reverse=True,
+        )
+        still: list[tuple[str, str, str]] = []
+        for answer, clue, display in pending:
+            options: list[tuple[int, int, int, str]] = []
+            for r in range(size):
+                for c in range(size):
+                    for direction in ("across", "down"):
+                        if not _can_place(grid, answer, r, c, direction, rtl):
+                            continue
+                        d_row, d_col = _delta(direction, rtl)
+                        crossings = sum(
+                            grid[r + i * d_row][c + i * d_col] == answer[i]
+                            for i in range(len(answer))
+                        )
+                        if crossings == 0:
+                            continue
+                        options.append((crossings, r, c, direction))
+            if not options:
+                still.append((answer, clue, display))
+                continue
+            top = max(item[0] for item in options)
+            _crossings, row, col, direction = rng.choice([item for item in options if item[0] == top])
+            _write(grid, answer, row, col, direction, rtl)
+            placed.append((answer, clue, display, row, col, direction))
+            progress = True
+        pending = still
+    skipped.extend(display for _answer, _clue, display in pending)
 
     starts: dict[tuple[int, int], int] = {}
     number = 1

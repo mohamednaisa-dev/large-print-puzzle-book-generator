@@ -31,7 +31,7 @@ class BookSpec:
 def _best_crossword(entries, language, seed: int):
     best = None
     for offset in range(8):
-        candidate = generate_crossword(entries, language, seed=seed + offset)
+        candidate = generate_crossword(entries, language, seed=seed + offset, size=13)
         if best is None or len(candidate.entries) > len(best.entries):
             best = candidate
     return best

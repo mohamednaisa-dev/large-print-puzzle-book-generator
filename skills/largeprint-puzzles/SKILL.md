@@ -10,7 +10,7 @@ Make printable puzzle books with this repository's CLI. Do not invent a grid by 
 
 ## Setup
 
-From the repository root, or after `pip install largeprint-puzzles`:
+From the repository root, or after `pip install "git+https://github.com/mohamednaisa-dev/largeprint-puzzles.git"`:
 
 ```bash
 python3 -m pip install reportlab arabic-reshaper python-bidi
@@ -18,7 +18,7 @@ python3 -m pip install reportlab arabic-reshaper python-bidi
 
 The command is `largeprint-puzzles`. If it is not on PATH, run `PYTHONPATH=src python3 -m largeprint_puzzles`.
 
-Fonts: Noto Sans, an Arabic font such as Noto Naskh Arabic, and a Japanese font such as Noto Sans CJK or Droid Sans Fallback. If a font is missing, the command says which one.
+Japanese and Arabic fonts are bundled. A missing font stops the command with a message naming the language. Do not install `fonts-noto-cjk` just to make a book.
 
 ## Make a book
 

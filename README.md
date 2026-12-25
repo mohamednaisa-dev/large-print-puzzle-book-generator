@@ -14,27 +14,15 @@ Most free puzzle makers either strip accents, skip Arabic and Japanese, or print
 
 Python 3.10 or newer.
 
-```bash
-pip install largeprint-puzzles
-```
-
-Until the package is on PyPI:
+The package is not on PyPI yet. Install from git:
 
 ```bash
 pip install "git+https://github.com/mohamednaisa-dev/largeprint-puzzles.git"
 ```
 
-You also need fonts:
+The package bundles Sawarabi Gothic for Japanese and Noto Naskh Arabic for Arabic, both under the SIL Open Font License. Latin text uses DejaVu Sans, Liberation Sans, Noto Sans, or Arial when one of those is installed. A book loads only the fonts for its own language. `fonts-noto-cjk` is not required, and its CJK collection files are skipped when the PDF library cannot open them.
 
-- Latin: Noto Sans, DejaVu Sans, or Arial
-- Arabic: Noto Naskh Arabic or Arial
-- Japanese: Noto Sans CJK, Droid Sans Fallback, or Yu Gothic
-
-On Debian or Ubuntu:
-
-```bash
-sudo apt-get install fonts-noto-core fonts-noto-cjk
-```
+If a required font cannot be loaded, the command stops and says which language is missing a font.
 
 ## Make a book
 
@@ -106,6 +94,14 @@ Tools:
 
 A short English book is in [`examples/garden-sample.pdf`](examples/garden-sample.pdf). It contains a word search, a sudoku, a maze, a crossword, and the solutions.
 
+![English large-print word search](docs/previews/english-wordsearch.png)
+
+![Spanish sudoku with wrapped instructions](docs/previews/spanish-sudoku.png)
+
+![Arabic large-print word search](docs/previews/arabic-wordsearch.png)
+
+![Japanese crossword](docs/previews/japanese-crossword.png)
+
 ## What it checks
 
 - Every placed word-search word can be read back from the grid.
@@ -126,6 +122,8 @@ A short English book is in [`examples/garden-sample.pdf`](examples/garden-sample
 python3 -m pip install -e ".[dev]"
 python3 -m pytest -q
 ```
+
+GitHub Actions runs the same tests on each push and pull request. PyPI publishing is described in [PUBLISHING.md](PUBLISHING.md) and is not enabled for ordinary pushes.
 
 ## License
 
