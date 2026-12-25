@@ -37,3 +37,7 @@ Link the open Claude Code reports of fabricated quotes only as context, and do n
 - Answer install issues within a day.
 - Add a failing example from each real false positive to the test suite.
 - Publish to PyPI from a tagged release so installs stay reproducible.
+
+## Repository note
+
+`main` also contains the large-print puzzle book generator. Launch Sourceproof on its own merits. If the owner wants one product per repository, move Sourceproof to a repository named `sourceproof` and leave the puzzle generator where it is.

@@ -4,7 +4,7 @@
     "name": "Mohamed Nasser"
   },
   "metadata": {
-    "description": "Local quote checker for drafts and source documents",
+    "description": "Local quote checker, plus the large-print puzzle book skill already in this repository",
     "version": "0.1.0"
   },
   "plugins": [

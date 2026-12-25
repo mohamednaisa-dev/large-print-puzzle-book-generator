@@ -8,6 +8,10 @@
         "sourceproof",
         "mcp"
       ]
+    },
+    "largeprint-puzzles": {
+      "command": "largeprint-puzzles",
+      "args": ["mcp"]
     }
   }
 }

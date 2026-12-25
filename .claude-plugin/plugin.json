@@ -6,5 +6,6 @@
     "name": "Mohamed Nasser"
   },
   "license": "MIT",
-  "keywords": ["quotes", "citations", "grounding", "pdf"]
+  "keywords": ["quotes", "citations", "grounding", "pdf"],
+  "skills": ["./skills/sourceproof"]
 }

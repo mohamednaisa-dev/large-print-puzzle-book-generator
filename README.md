@@ -142,6 +142,11 @@ pytest
 
 `quote-verification`, `citations`, `grounding`, `hallucination`, `pdf`, `docx`, `mcp`, `mcp-server`, `agent-skills`, `claude-code`, `claude-skill`
 
+
+## Also in this repository
+
+`main` already contains a separate large-print puzzle book generator (`largeprint-puzzles`). Installing this package also installs that command. Its usage is unchanged: `largeprint-puzzles book --help`.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
