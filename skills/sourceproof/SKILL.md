@@ -21,7 +21,7 @@ sourceproof check draft.md --sources sources/ --format text
 If the command is not installed:
 
 ```bash
-uvx --from git+https://github.com/mohamednaisa-dev/large-print-puzzle-book-generator.git sourceproof check draft.md --sources sources/
+uvx --from git+https://github.com/mohamednaisa-dev/largeprint-puzzles.git sourceproof check draft.md --sources sources/
 ```
 
 3. Read every verdict:

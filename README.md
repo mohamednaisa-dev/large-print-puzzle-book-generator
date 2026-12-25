@@ -11,7 +11,7 @@ Suggested repository name: `sourceproof`. The current GitHub name still describe
 Python 3.10 or newer.
 
 ```bash
-pip install "sourceproof @ git+https://github.com/mohamednaisa-dev/large-print-puzzle-book-generator.git"
+pip install "sourceproof @ git+https://github.com/mohamednaisa-dev/largeprint-puzzles.git"
 ```
 
 After the package is published:
@@ -23,7 +23,7 @@ pip install sourceproof
 Or run it without a permanent install:
 
 ```bash
-uvx --from git+https://github.com/mohamednaisa-dev/large-print-puzzle-book-generator.git sourceproof --help
+uvx --from git+https://github.com/mohamednaisa-dev/largeprint-puzzles.git sourceproof --help
 ```
 
 ## Check a draft
@@ -89,7 +89,7 @@ cp -R skills/sourceproof ~/.claude/skills/sourceproof
 Or add this repository as a plugin marketplace, then install the plugin:
 
 ```text
-/plugin marketplace add mohamednaisa-dev/large-print-puzzle-book-generator
+/plugin marketplace add mohamednaisa-dev/largeprint-puzzles
 /plugin install sourceproof@sourceproof
 ```
 
@@ -106,7 +106,7 @@ Add a local server. It reads files you name and makes no network requests.
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/mohamednaisa-dev/large-print-puzzle-book-generator.git",
+        "git+https://github.com/mohamednaisa-dev/largeprint-puzzles.git",
         "sourceproof",
         "mcp"
       ]
