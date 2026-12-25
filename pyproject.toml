@@ -34,6 +34,9 @@ Homepage = "https://github.com/mohamednaisa-dev/largeprint-puzzles"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+largeprint_puzzles = ["fonts/*.ttf", "fonts/*.txt"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

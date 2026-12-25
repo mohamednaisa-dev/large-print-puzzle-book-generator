@@ -6,8 +6,8 @@ The repository is `mohamednaisa-dev/largeprint-puzzles`.
 
 ## Before posting
 
-1. Publish `largeprint-puzzles` to PyPI so `pip install largeprint-puzzles` works.
-2. Tag `v0.1.0`.
+1. Keep the install instructions on the git URL until the package is actually published to PyPI. See PUBLISHING.md.
+2. Tag `v0.1.0` only when you are ready to publish.
 3. Add the GitHub topics listed in the README.
 4. Confirm the sample PDF opens and the Arabic and Japanese pages show the right letters.
 
@@ -36,7 +36,7 @@ Draft:
 >
 > Spanish keeps accents. German keeps umlauts and ẞ. Arabic pages are right to left.
 >
-> pip install from the repo for now: https://github.com/mohamednaisa-dev/largeprint-puzzles
+> Install from git: pip install "git+https://github.com/mohamednaisa-dev/largeprint-puzzles.git"
 >
 > If a word will not fit, the command says so instead of dropping it silently.
 
@@ -67,4 +67,4 @@ Post one sample page image with the text. A grid is easier to trust than a descr
 
 - Answer issues with a sample command and the PDF page that failed.
 - Add one theme when someone asks for a classroom list.
-- Publish to PyPI before asking people to `pip install largeprint-puzzles`.
+- Do not tell people to `pip install largeprint-puzzles` until that package is actually on PyPI.

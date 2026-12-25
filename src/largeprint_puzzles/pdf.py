@@ -6,7 +6,7 @@ from reportlab.lib.pagesizes import A4, letter
 from reportlab.pdfgen import canvas
 
 from .crossword import Crossword, entry_cells
-from .fonts import font_for
+from .fonts import font_for, glyph_available
 from .languages import Language
 from .maze import Maze
 from .sudoku import Sudoku
@@ -51,20 +51,39 @@ class BookCanvas:
             self._footer()
         self.c.save()
 
-    def draw_text(self, text: str, x: float, y: float, size: float, *, bold: bool = False, align: str = "left") -> None:
-        # Japanese fallback fonts often omit ASCII digits, so plain Latin labels use the Latin font.
-        if text.isascii():
-            font = font_for("latin", bold=bold)
-        else:
-            font = self._font(bold)
-        self.c.setFont(font, size)
+    def _runs(self, text: str, *, bold: bool) -> list[tuple[str, str]]:
+        """Split shaped text into runs, using the Latin font for missing glyphs."""
         drawn = shape(text, self.language)
+        primary = font_for("latin", bold=bold) if text.isascii() else self._font(bold)
+        latin = font_for("latin", bold=bold)
+        runs: list[tuple[str, str]] = []
+        for char in drawn:
+            font = primary if glyph_available(primary, char) else latin
+            if runs and runs[-1][0] == font:
+                runs[-1] = (font, runs[-1][1] + char)
+            else:
+                runs.append((font, char))
+        return runs
+
+    def _text_width(self, text: str, size: float, *, bold: bool = False) -> float:
+        width = 0.0
+        for font, chunk in self._runs(text, bold=bold):
+            width += self.c.stringWidth(chunk, font, size)
+        return width
+
+    def draw_text(self, text: str, x: float, y: float, size: float, *, bold: bool = False, align: str = "left") -> None:
+        runs = self._runs(text, bold=bold)
+        width = sum(self.c.stringWidth(chunk, font, size) for font, chunk in runs)
         if align == "center":
-            self.c.drawCentredString(x, y, drawn)
+            cursor = x - width / 2
         elif align == "right" or (align == "start" and self.language.rtl):
-            self.c.drawRightString(x, y, drawn)
+            cursor = x - width
         else:
-            self.c.drawString(x, y, drawn)
+            cursor = x
+        for font, chunk in runs:
+            self.c.setFont(font, size)
+            self.c.drawString(cursor, y, chunk)
+            cursor += self.c.stringWidth(chunk, font, size)
 
     def title_page(self, subtitle: str) -> None:
         self.new_page()
@@ -143,13 +162,14 @@ class BookCanvas:
         lang = self.language
         self.c.setFillColorRGB(0, 0, 0)
         self._puzzle_heading(number)
+        hint_bottom = self.height - MARGIN - 28
         if not solution:
-            self._wrapped(lang.how_sudoku, self.height - MARGIN - 28, 13)
+            hint_bottom = self._wrapped(lang.how_sudoku, self.height - MARGIN - 28, 13)
         grid = puzzle.solution if solution else puzzle.puzzle
         cell = min((self.width - 2 * MARGIN) / 9, 52)
         grid_w = cell * 9
         origin_x = (self.width - grid_w) / 2
-        origin_y = (self.height - grid_w) / 2 - 10
+        origin_y = min((self.height - grid_w) / 2 - 10, hint_bottom - 24 - grid_w)
         digit_font = font_for("latin", bold=True)
         for r in range(9):
             for col in range(9):
@@ -239,13 +259,33 @@ class BookCanvas:
         max_r = max(r for r, _ in used)
         min_c = min(c for _, c in used)
         max_c = max(c for _, c in used)
+        # Keep a real large-print crossword even when the placed words are short.
+        min_span = 9
+        while max_r - min_r + 1 < min_span and (min_r > 0 or max_r < puzzle.rows - 1):
+            if min_r > 0:
+                min_r -= 1
+            if max_r - min_r + 1 < min_span and max_r < puzzle.rows - 1:
+                max_r += 1
+        while max_c - min_c + 1 < min_span and (min_c > 0 or max_c < puzzle.cols - 1):
+            if min_c > 0:
+                min_c -= 1
+            if max_c - min_c + 1 < min_span and max_c < puzzle.cols - 1:
+                max_c += 1
         rows = max_r - min_r + 1
         cols = max_c - min_c + 1
-        cell = min((self.width - 2 * MARGIN) / max(cols, 1), (self.height - 280) / max(rows, 1), 46)
+        clue_lines = 0
+        if not solution:
+            clue_lines = 4 + sum(1 for _entry in puzzle.entries)
+        reserved = 70 + clue_lines * 15
+        top = self.height - MARGIN - 52
+        cell = min(
+            (self.width - 2 * MARGIN) / max(cols, 1),
+            (top - reserved) / max(rows, 1),
+            42,
+        )
         grid_w = cell * cols
         grid_h = cell * rows
         origin_x = (self.width - grid_w) / 2
-        top = self.height - MARGIN - 52
         origin_y = top - grid_h
         starts = {(e.row, e.col): e.number for e in puzzle.entries}
         grid_font = font_for(lang.script, bold=True)
@@ -326,6 +366,33 @@ class BookCanvas:
         self.c.setFont(font_for("latin", bold=True), 20)
         self.c.drawString(self.width / 2 + 28, y, str(number))
 
-    def _wrapped(self, text: str, y: float, size: float) -> None:
-        # Short instructions fit on one or two centered lines.
-        self.draw_text(text, self.width / 2, y, size, align="center")
+    def _wrapped(self, text: str, y: float, size: float) -> float:
+        """Draw centered instruction text and return the baseline of the last line."""
+        max_width = self.width - 2 * MARGIN
+        words = text.split()
+        lines: list[str] = []
+        current = ""
+        if self.language.script == "japanese" or not words:
+            current = ""
+            for char in text:
+                trial = current + char
+                if current and self._text_width(trial, size) > max_width:
+                    lines.append(current)
+                    current = char
+                else:
+                    current = trial
+            if current:
+                lines.append(current)
+        else:
+            for word in words:
+                trial = word if not current else current + " " + word
+                if current and self._text_width(trial, size) > max_width:
+                    lines.append(current)
+                    current = word
+                else:
+                    current = trial
+            if current:
+                lines.append(current)
+        for index, line in enumerate(lines):
+            self.draw_text(line, self.width / 2, y - index * (size + 4), size, align="center")
+        return y - (len(lines) - 1) * (size + 4)
