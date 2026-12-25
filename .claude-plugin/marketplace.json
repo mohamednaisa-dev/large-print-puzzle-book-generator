@@ -1,0 +1,13 @@
+{
+  "name": "largeprint-puzzles",
+  "owner": {
+    "name": "Mohamed Nasser"
+  },
+  "plugins": [
+    {
+      "name": "largeprint-puzzles",
+      "source": "./",
+      "description": "Large-print puzzle books with solutions, including Arabic and Japanese."
+    }
+  ]
+}
